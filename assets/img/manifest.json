@@ -1130,5 +1130,97 @@
       2400
     ],
     "v": "ab6fa108"
+  },
+  "pmc-tiles-sq": {
+    "w": 1200,
+    "h": 1200,
+    "ratio": 1.0,
+    "widths": [
+      700,
+      1200
+    ],
+    "v": "befec4f1"
+  },
+  "pmc-lanyard-sq": {
+    "w": 1500,
+    "h": 1500,
+    "ratio": 1.0,
+    "widths": [
+      700,
+      1400
+    ],
+    "v": "8bad2b7a"
+  },
+  "pmc-brand-sq": {
+    "w": 3200,
+    "h": 3200,
+    "ratio": 1.0,
+    "widths": [
+      700,
+      1400
+    ],
+    "v": "07b74962"
+  },
+  "pmc-mobile-menu-sq": {
+    "w": 1500,
+    "h": 1500,
+    "ratio": 1.0,
+    "widths": [
+      700,
+      1400
+    ],
+    "v": "b409f386"
+  },
+  "renovate-laptop-sq": {
+    "w": 2160,
+    "h": 2160,
+    "ratio": 1.0,
+    "widths": [
+      700,
+      1400
+    ],
+    "v": "daba6523"
+  },
+  "lu-display-sq": {
+    "w": 5290,
+    "h": 5284,
+    "ratio": 0.9989,
+    "widths": [
+      700,
+      1400
+    ],
+    "v": "93b8d993"
+  },
+  "vh-laptop-sq": {
+    "w": 4002,
+    "h": 4000,
+    "ratio": 0.9995,
+    "widths": [
+      700,
+      1400
+    ],
+    "v": "8a2b67c9"
+  },
+  "blog-website-hosting-kyrgyzstan": {
+    "w": 2400,
+    "h": 1600,
+    "ratio": 0.6667,
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "v": "989f420c"
+  },
+  "blog-move-from-tilda": {
+    "w": 2400,
+    "h": 1600,
+    "ratio": 0.6667,
+    "widths": [
+      800,
+      1600,
+      2400
+    ],
+    "v": "ee47bed2"
   }
 }
