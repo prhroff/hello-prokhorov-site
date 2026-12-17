@@ -199,7 +199,11 @@ if (form) {
     if (!a.email) data.delete('email');            // phone only: no empty reply-to address
     if (!a.phone) data.delete('phone');
     try {
-      const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      // a hung network gives up after 20 s and shows the error below, instead of "Sending…" forever
+      const stop = new AbortController();
+      const timer = setTimeout(() => stop.abort(), 20000);
+      const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' }, signal: stop.signal })
+        .finally(() => clearTimeout(timer));
       const json = await res.json().catch(() => ({}));
       if (!res.ok || !json.success) throw new Error(json.message || String(res.status));
       swapTo(done);

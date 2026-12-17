@@ -149,6 +149,8 @@ $$('.services, .socials, .rows, .faq, .reviews__track, .cs-facts, .cs-col').forE
    slower than the page and turns it from grey to colour. The text stays one label for
    assistive tech; the pieces are hidden from it. */
 const swPage = $('.sw');
+// aria-label is ignored on <p> and <span>: screen readers get the text as real, visually hidden text instead
+const srText = (text) => { const s = document.createElement('span'); s.className = 'visually-hidden'; s.textContent = text; return s; };
 if (swPage) {
   // letters are kept together in their word (.wk), so a name wraps between words only
   const split = (el, unit) => {
@@ -163,8 +165,7 @@ if (swPage) {
       return s;
     };
     let n = 0;
-    el.setAttribute('aria-label', text);
-    el.replaceChildren(...words.flatMap((word, w) => {
+    el.replaceChildren(srText(text), ...words.flatMap((word, w) => {
       const s = unit === 'ch'
         ? piece('wk', null, [...word].map((c) => piece('ch', n++, [c])))
         : piece('wd', w, [word]);
@@ -180,7 +181,7 @@ if (swPage) {
   const light = $('[data-light]', swPage);
   if (light) {
     let n = 0;
-    light.setAttribute('aria-label', light.textContent.replace(/\s+/g, ' ').trim());
+    const said = srText(light.textContent.replace(/\s+/g, ' ').trim());
     [...light.childNodes].forEach((node) => {
       const words = node.textContent.trim().split(/\s+/).filter(Boolean).flatMap((w) => {
         const s = document.createElement('span');
@@ -193,6 +194,7 @@ if (swPage) {
       if (node.nodeType === 3) node.replaceWith(...words);
       else { node.replaceChildren(...words); node.setAttribute('aria-hidden', 'true'); }
     });
+    light.prepend(said);
     light.style.setProperty('--n', n);
   }
 
@@ -772,6 +774,7 @@ if (topicBar) {
 const menu = $('[data-menu]');
 const menuToggle = $('[data-menu-toggle]');
 const main = $('#main');
+let menuInert = [];
 // Opening: the photo fades up and settles, the cards rise one after another,
 // and the page links follow inside their card. Closing plays it backwards,
 // faster, the lowest card first. Either can interrupt the other.
@@ -784,7 +787,15 @@ function setMenu(open) {
   menuOpen = open;
   menuToggle.setAttribute('aria-expanded', String(open));
   html.classList.toggle('menu-open', open);
-  main.inert = open;
+  // everything but the bar (with its close button) and the menu: on case and services pages the
+  // close and the footer sit outside <main>, and Tab used to wander into them under the menu
+  if (open) {
+    menuInert = [...document.body.children].filter((el) => el !== menu && !el.contains(menuToggle) && !el.inert && el.tagName !== 'SCRIPT');
+    menuInert.forEach((el) => { el.inert = true; });
+  } else {
+    menuInert.forEach((el) => { el.inert = false; });
+    menuInert = [];
+  }
   // start from wherever things are now, so a close during the opening (or the
   // other way round) reverses smoothly instead of jumping
   const bg = $('.menu__bg', menu);
@@ -1033,6 +1044,11 @@ if (finePointer && !reduceMotion) {
     const pad = parseFloat(getComputedStyle(html).scrollPaddingTop) || 0;
     glide(page, toTop ? 0 : target.getBoundingClientRect().top + page.scrollTop - pad);
     history.replaceState(null, '', a.hash);
+    // keyboard users land where the link points (the skip link to #main), not back in the bar
+    if (target) {
+      if (!target.matches('a[href], button, input, select, textarea, [tabindex]')) target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+    }
   }));
 }
 
@@ -1197,6 +1213,13 @@ if (!reduceMotion && !navigator.connection?.saveData && $('[data-video]')) after
    The invader in the footer opens Invader, a small hidden 8-bit game. Its
    code and styles (js/game/, css/game.css) load on the first click; until
    then the portfolio carries none of it, and nothing of it runs. */
+// the invader marches only while the footer is on screen (css: .foot__play.is-idle)
+if ('IntersectionObserver' in window) {
+  const idle = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) target.classList.toggle('is-idle', !isIntersecting);
+  });
+  $$('[data-game]').forEach((btn) => { btn.classList.add('is-idle'); idle.observe(btn); });
+}
 $$('[data-game]').forEach((btn) => btn.addEventListener('click', () => {
   import('./game/index.js').then((m) => m.openGame(btn)).catch(() => {});
 }));

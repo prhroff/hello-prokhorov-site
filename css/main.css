@@ -80,6 +80,10 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; letter-spacing: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
 a, button, summary { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+/* the dark menu cards: a dark ring would vanish on them */
+.menu :focus-visible { outline-color: #fff; }
+/* a skip-link target (main, a section) takes focus without drawing a frame round the whole page */
+[tabindex="-1"]:focus { outline: none; }
 ::selection { background: var(--fg); color: var(--bg); }
 
 .mute { color: var(--mute); }
@@ -765,6 +769,8 @@ img.review__avatar { object-fit: cover; }
 .motion-ok .foot__invader { animation: invader-march 2.4s steps(1, end) infinite; }
 .motion-ok .foot__frame { animation: invader-frame 1.2s steps(1, end) infinite; }
 .motion-ok .foot__frame--b { animation-name: invader-frame-b; }
+/* off screen the invader stands still (js/main.js adds .is-idle), so it costs nothing while you read */
+.foot__play.is-idle :is(.foot__invader, .foot__frame) { animation-play-state: paused; }
 .motion-ok .foot__play:is(:hover, :focus-visible) .foot__invader { animation: invader-hop 0.3s steps(1, end) infinite; }
 .motion-ok .foot__play:is(:hover, :focus-visible) .foot__frame { animation-duration: 0.3s; }
 .motion-ok .foot__play:active .foot__invader { animation: none; translate: 0 1px; }
