@@ -1889,11 +1889,19 @@ fieldset.q { margin: 0; border: 0; min-width: 0; }
 }
 .sw-hero__title { font-size: clamp(88px, 15vw, 280px); line-height: 0.9; letter-spacing: -0.06em; margin-left: -0.06em; }
 .sw-hero__lead { max-width: 24em; margin-top: clamp(16px, 2vw, 32px); color: var(--mute); text-wrap: balance; }
+.sw-hero__h1 { max-width: 12em; margin-top: clamp(12px, 1.4vw, 20px); font-size: clamp(24px, 2.4vw, 44px); line-height: 1.1; letter-spacing: -0.04em; text-wrap: balance; }
+.sw-hero__h1 + .sw-hero__lead { max-width: 38em; margin-top: clamp(8px, 0.7vw, 10px); }
+.sw-hero__h1 ~ .sw-hint { margin-top: clamp(24px, 2vw, 28px); }
+/* the ring is smaller where the line title sits under it (/ru/services/), so the hint stays on the first screen */
+@media (min-width: 768px) {
+  .sw-hero:has(.sw-hero__h1) .orbit { height: clamp(300px, 40vw, 600px); }
+  .sw-hero:has(.sw-hero__h1) .orbit__scene { scale: 0.86; }
+}
 .sw-hint { margin-top: 20px; font-size: 13px; letter-spacing: 0; color: var(--mute); white-space: nowrap; }
 .motion-ok .sw-hero > :not(.sw-hint) { opacity: calc(1 - var(--h, 0) * 1.4); translate: 0 calc(var(--h, 0) * -16vh); }
 .motion-ok .sw-hint { opacity: calc(1 - var(--h, 0) * 4); }
 .motion-ok .sw-hero__title { animation: sw-rise 1.4s var(--ease) 0.15s both; }
-.motion-ok :is(.sw-hero__lead, .sw-hint) { animation: sw-fade 1s var(--ease) 0.6s both; }
+.motion-ok :is(.sw-hero__h1, .sw-hero__lead, .sw-hint) { animation: sw-fade 1s var(--ease) 0.6s both; }
 @keyframes sw-rise { from { clip-path: inset(0 0 100% 0); transform: translateY(0.3em); } to { clip-path: inset(0 0 -10% 0); transform: none; } }
 @keyframes sw-fade { from { opacity: 0; } }
 
