@@ -68,6 +68,7 @@ let shown;
 window.pkConsentShown = new Promise((r) => { shown = r; });
 
 let bar = null;
+let returnTo = null;   // where the focus was before the bar
 function ask() {
   if (bar) { bar.querySelector('button').focus(); return; }
   // consent.css loads without blocking the page (media="print" until it arrives): wait for it
@@ -89,11 +90,18 @@ function ask() {
     if (!choice) return;
     const before = read();
     save(choice);
+    // the button goes with the bar: give the focus back to where it was, or to the page
+    const back = returnTo && returnTo.isConnected && returnTo !== document.body ? returnTo : document.getElementById('main');
+    if (bar.contains(document.activeElement) && back) {
+      if (back.id === 'main' && !back.hasAttribute('tabindex')) back.tabIndex = -1;
+      back.focus({ preventScroll: true });
+    }
     bar.remove();
     bar = null;
     if (choice === 'granted') load();
     else if (before === 'granted') { clearCookies(); location.reload(); }
   });
+  returnTo = document.activeElement;
   document.body.append(bar);
   shown();
 }

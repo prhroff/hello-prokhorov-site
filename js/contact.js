@@ -188,7 +188,6 @@ if (form) {
       missing.focus({ preventScroll: true });
       return;
     }
-    if (form.elements.botcheck?.value) return;     // a bot filled the hidden field
 
     const a = answers();
     if (form.dataset.mode !== 'post') { swapTo(mailDone); return; }
@@ -209,7 +208,18 @@ if (form) {
       swapTo(done);
     } catch {
       busy(false);
-      msg.textContent = L('That didn’t go through. Your answers are still here — try again, or write to {email}.', { email: $('[data-email]', mailDone).textContent, phone: form.dataset.phone || '' });
+      // the same sentence, with the e-mail and the WhatsApp number as links (on a phone, the way out)
+      const email = $('[data-email]', mailDone).textContent;
+      const phone = form.dataset.phone || '';
+      const text = L('That didn’t go through. Your answers are still here — try again, or write to {email}.', { email: '\u0000e\u0000', phone: '\u0000p\u0000' });
+      msg.replaceChildren(...text.split(/\u0000(e|p)\u0000/).map((part, k) => {
+        if (k % 2 === 0) return part;
+        const a = document.createElement('a');
+        a.href = part === 'e' ? `mailto:${email}` : `https://wa.me/${phone.replace(/\D/g, '')}`;
+        if (part === 'p') { a.target = '_blank'; a.rel = 'noopener'; }
+        a.textContent = part === 'e' ? email : phone;
+        return a;
+      }));
     }
   });
 

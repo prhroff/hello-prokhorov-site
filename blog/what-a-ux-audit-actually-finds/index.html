@@ -32,15 +32,16 @@
   <link rel="preload" href="/assets/fonts/inter-opsz.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="alternate" type="application/rss+xml" title="Prokhorov® — Blog" href="/blog/feed.xml">
 
-  <link rel="stylesheet" href="/css/main.css?v=e08d22cc">
-  <link rel="stylesheet" href="/css/transitions.css?v=a0e449f1">
+  <link rel="stylesheet" href="/css/main.css?v=0214ba44">
+  <style>.pt-sheets { position: fixed; inset: 0; z-index: 2147483647; overflow: hidden; pointer-events: auto; }.pt-sheet { position: absolute; inset: 0; overflow: hidden; transform: translateY(100%); will-change: transform; }.pt-sheet__logo { position: absolute; inset: 0; display: grid; place-items: center; will-change: transform; }.pt-sheet__logo svg { display: block; width: clamp(150px, 15vw, 240px); height: auto; aspect-ratio: 235 / 48; fill: currentColor; }@media (prefers-reduced-motion: no-preference) {@view-transition { navigation: auto; }}::view-transition-group(root) { animation: none; }::view-transition-old(root) { animation: none; }::view-transition-new(root) { animation: pt-held 3s step-end both; }@keyframes pt-held { from, to { opacity: 0; } }</style>
   <script src="/js/transitions.js?v=59c057e0"></script>
+  <script type="importmap">{"imports":{"/js/archive/archive.js":"/js/archive/archive.js?v=e1741ffa","/js/archive/items.js":"/js/archive/items.js?v=cc6e4b2c","/js/archive/viewer.js":"/js/archive/viewer.js?v=419756be","/js/consent.js":"/js/consent.js?v=73af3bbf","/js/contact.js":"/js/contact.js?v=2a5a7ea9","/js/game/audio.js":"/js/game/audio.js?v=0e51d18f","/js/game/background.js":"/js/game/background.js?v=d0002d2d","/js/game/bullets.js":"/js/game/bullets.js?v=3381c968","/js/game/collision.js":"/js/game/collision.js?v=c9f198c0","/js/game/config.js":"/js/game/config.js?v=89405fdc","/js/game/difficulty.js":"/js/game/difficulty.js?v=42292c04","/js/game/enemies.js":"/js/game/enemies.js?v=b79545d5","/js/game/font.js":"/js/game/font.js?v=4298e67c","/js/game/game.js":"/js/game/game.js?v=4c9d6fd0","/js/game/hud.js":"/js/game/hud.js?v=e01d35d8","/js/game/index.js":"/js/game/index.js?v=90d192e1","/js/game/input.js":"/js/game/input.js?v=316a5ee5","/js/game/license.js":"/js/game/license.js?v=c63be2fb","/js/game/notify.js":"/js/game/notify.js?v=30aabfe9","/js/game/particles.js":"/js/game/particles.js?v=717e4114","/js/game/player.js":"/js/game/player.js?v=fddb89e7","/js/game/reward.js":"/js/game/reward.js?v=07c99881","/js/game/score.js":"/js/game/score.js?v=89867dfb","/js/game/sprites.js":"/js/game/sprites.js?v=8550a220","/js/game/storage.js":"/js/game/storage.js?v=bc59a2fe","/js/game/waves.js":"/js/game/waves.js?v=45d85a5c","/js/i18n.js":"/js/i18n.js?v=6c5c1926","/js/lost.js":"/js/lost.js?v=49b5b4c6","/js/main.js":"/js/main.js?v=f0e70ebb"}}</script>
   <script>(function (h) { h.classList.replace('no-js', 'js'); try { if (sessionStorage.getItem('pk-seen') === '1') h.classList.add('is-seen'); } catch (e) {} })(document.documentElement)</script>
   <script type="module" src="/js/main.js?v=f0e70ebb"></script>
   <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.*"}},{"not":{"selector_matches":"[target], [download]"}}]},"eagerness":"moderate"}]}</script>
   <meta name="pk-analytics" data-ga4="G-544DF591BD" data-ym="111169023">
   <link rel="stylesheet" href="/css/consent.css?v=67cff838" media="print" onload="this.media='all'" data-consent-css>
-  <script type="module" src="/js/consent.js?v=0704c268"></script>
+  <script type="module" src="/js/consent.js?v=73af3bbf"></script>
 
   <script type="application/ld+json">
   {
@@ -221,7 +222,7 @@
       <a data-roll href="/blog/" aria-current="page">Blog</a>
     </nav>
     <p class="bar__time">Bishkek, <time data-clock>—</time></p>
-    <p class="bar__end"><span class="bar__lang" role="group" aria-label="Language"><a class="bar__lang-link" href="/ru/blog/" hreflang="ru" lang="ru" aria-label="Русский" data-lang="ru">RU</a></span><a class="bar__cta" data-roll href="/get-in-touch/">Get in Touch</a></p>
+    <p class="bar__end"><span class="bar__lang" role="group" aria-label="Language"><a class="bar__lang-link" href="/ru/blog/" hreflang="ru" lang="ru" aria-label="RU — Русский" data-lang="ru">RU</a></span><a class="bar__cta" data-roll href="/get-in-touch/">Get in Touch</a></p>
     <button class="bar__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu" data-menu-toggle><span class="bar__toggle-label" aria-hidden="true"><span>Menu</span><span>Close</span></span><span class="bar__toggle-icon" aria-hidden="true"><i></i><i></i></span></button>
   </header>
 
@@ -249,7 +250,7 @@
       </nav>
       <section class="mcard mcard--now" aria-label="Where and When">
         <p class="mmix"><span class="mmix__line"><span class="mmix__dim">Based in</span> Bishkek</span> <span class="mmix__line"><span class="mmix__dim">working</span> worldwide</span> <span class="mmix__line"><span class="mmix__dim">local time</span> <time data-clock>—</time></span></p>
-        <p class="mlang" role="group" aria-label="Language"><a class="mpill" href="/ru/blog/" hreflang="ru" lang="ru" aria-label="Русский" data-lang="ru">RU</a></p>
+        <p class="mlang" role="group" aria-label="Language"><a class="mpill" href="/ru/blog/" hreflang="ru" lang="ru" aria-label="RU — Русский" data-lang="ru">RU</a></p>
       </section>
     </div>
   </div>
@@ -336,7 +337,7 @@
 
     <footer class="doc__foot foot">
       <p><span class="mute">Designed and built by</span> Artem Prokhorov</p>
-      <p class="mute">© 2026 Prokhorov<span class="r">®</span> · <a class="foot__legal" href="/privacy/">Privacy Policy</a><span data-consent-open hidden> · <button class="foot__cookies" type="button">Cookie Settings</button></span><span class="lang" role="group" aria-label="Language"> · <a class="lang__link" href="/ru/blog/" hreflang="ru" lang="ru" aria-label="Русский" data-lang="ru">RU</a></span></p>
+      <p class="mute">© 2026 Prokhorov<span class="r">®</span> · <a class="foot__legal" href="/privacy/">Privacy Policy</a><span data-consent-open hidden> · <button class="foot__cookies" type="button">Cookie Settings</button></span><span class="lang" role="group" aria-label="Language"> · <a class="lang__link" href="/ru/blog/" hreflang="ru" lang="ru" aria-label="RU — Русский" data-lang="ru">RU</a></span></p>
       <div class="foot__game">
         <button class="foot__play" type="button" data-game aria-haspopup="dialog" aria-label="Play to Unlock the Secret: Invader, a hidden 8-bit game">
           <svg class="foot__invader" width="22" height="16" viewBox="0 0 22 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path class="foot__frame" d="M4 0h2v1h-2zM16 0h2v1h-2zM4 1h2v1h-2zM16 1h2v1h-2zM6 2h2v1h-2zM14 2h2v1h-2zM6 3h2v1h-2zM14 3h2v1h-2zM4 4h14v1h-14zM4 5h14v1h-14zM2 6h5v1h-5zM9 6h4v1h-4zM15 6h5v1h-5zM2 7h5v1h-5zM9 7h4v1h-4zM15 7h5v1h-5zM0 8h22v1h-22zM0 9h22v1h-22zM0 10h2v1h-2zM4 10h14v1h-14zM20 10h2v1h-2zM0 11h2v1h-2zM4 11h14v1h-14zM20 11h2v1h-2zM0 12h2v1h-2zM4 12h2v1h-2zM16 12h2v1h-2zM20 12h2v1h-2zM0 13h2v1h-2zM4 13h2v1h-2zM16 13h2v1h-2zM20 13h2v1h-2zM6 14h4v1h-4zM12 14h4v1h-4zM6 15h4v1h-4zM12 15h4v1h-4z"/><path class="foot__frame foot__frame--b" d="M4 0h2v1h-2zM16 0h2v1h-2zM4 1h2v1h-2zM16 1h2v1h-2zM0 2h2v1h-2zM6 2h2v1h-2zM14 2h2v1h-2zM20 2h2v1h-2zM0 3h2v1h-2zM6 3h2v1h-2zM14 3h2v1h-2zM20 3h2v1h-2zM0 4h2v1h-2zM4 4h14v1h-14zM20 4h2v1h-2zM0 5h2v1h-2zM4 5h14v1h-14zM20 5h2v1h-2zM0 6h7v1h-7zM9 6h4v1h-4zM15 6h7v1h-7zM0 7h7v1h-7zM9 7h4v1h-4zM15 7h7v1h-7zM0 8h22v1h-22zM0 9h22v1h-22zM2 10h18v1h-18zM2 11h18v1h-18zM4 12h2v1h-2zM16 12h2v1h-2zM4 13h2v1h-2zM16 13h2v1h-2zM2 14h2v1h-2zM18 14h2v1h-2zM2 15h2v1h-2zM18 15h2v1h-2z"/></svg>
