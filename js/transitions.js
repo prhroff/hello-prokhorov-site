@@ -201,6 +201,14 @@
     if (url.origin !== location.origin) return;                                        // other sites: as usual
     if (url.pathname === location.pathname && url.search === location.search) return;  // same page: an anchor
     e.preventDefault();
+    // ask for the next page now, so it loads while the ink rises instead of after
+    // (Chromium does this itself from the speculation rules in the <head>, on hover or touch)
+    if (!(HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules'))) {
+      var pre = document.createElement('link');
+      pre.rel = 'prefetch';
+      pre.href = url.href;
+      document.head.append(pre);
+    }
     leave(function () { location.href = url.href; });
   });
 

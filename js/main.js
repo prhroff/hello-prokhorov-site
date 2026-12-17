@@ -28,9 +28,11 @@ function splitWords(root) {
     for (const child of [...node.childNodes]) {
       if (child.nodeType === Node.TEXT_NODE) {
         const frag = document.createDocumentFragment();
-        for (const part of child.textContent.split(/(\s+)/)) {
+        // ordinary spaces only: a no-break space (RU typography, «не теряется») stays inside
+        // the word, or Safari breaks the line before it and starts the next line with a space
+        for (const part of child.textContent.split(/([ \t\n\r\f]+)/)) {
           if (!part) continue;
-          if (/^\s+$/.test(part)) { frag.append(part); continue; }
+          if (/^[ \t\n\r\f]+$/.test(part)) { frag.append(part); continue; }
           const w = document.createElement('span');
           w.className = 'w';
           w.style.setProperty('--i', i++);
@@ -154,7 +156,7 @@ const srText = (text) => { const s = document.createElement('span'); s.className
 if (swPage) {
   // letters are kept together in their word (.wk), so a name wraps between words only
   const split = (el, unit) => {
-    const text = el.textContent.replace(/\s+/g, ' ').trim();
+    const text = el.textContent.replace(/[ \t\n\r\f]+/g, ' ').trim();   // no-break spaces stay inside a word
     const words = text.split(' ');
     const piece = (cls, i, content) => {
       const s = document.createElement('span');
@@ -183,7 +185,7 @@ if (swPage) {
     let n = 0;
     const said = srText(light.textContent.replace(/\s+/g, ' ').trim());
     [...light.childNodes].forEach((node) => {
-      const words = node.textContent.trim().split(/\s+/).filter(Boolean).flatMap((w) => {
+      const words = node.textContent.split(/[ \t\n\r\f]+/).filter(Boolean).flatMap((w) => {
         const s = document.createElement('span');
         s.className = 'wd';
         s.setAttribute('aria-hidden', 'true');
@@ -359,7 +361,14 @@ if (orbit) {
 
   if (!reduceMotion) {
     // turning, following the drag, gliding on, swaying with the pointer
-    let raf = null, last = 0;
+    // on a phone the calm idle turn runs at half the frame rate: every frame of this page
+    // costs the phone the same whether the ring moved or not, and at 5 degrees a second the
+    // cards move under half a pixel a frame. Arrival, drag and glide keep every frame
+    const CALM_MS = 20;                 // the wait before the next frame is asked for (two vsyncs a frame)
+    let raf = null, calmTimer = null, last = 0;
+    const calm = () => !finePointer && id === null && !st.glide && !wd.on
+      && Math.abs(st.target - st.angle) < 2 && cards.every((c) => c.done && c.intro === 1);
+    const wake = () => { calmTimer = null; raf = requestAnimationFrame(tick); };
     function tick(now) {
       const dt = Math.min(0.05, last ? (now - last) / 1000 : 0);
       last = now;
@@ -378,18 +387,21 @@ if (orbit) {
       place(clock);
       fly(clock);
       shade(clock);
-      raf = requestAnimationFrame(tick);
+      if (calm()) { raf = null; calmTimer = setTimeout(wake, CALM_MS); }
+      else raf = requestAnimationFrame(tick);
     }
+    const running = () => raf !== null || calmTimer !== null;
     new IntersectionObserver((entries) => {
       const on = entries.some((e) => e.isIntersecting);
-      if (on && raf === null) { last = 0; raf = requestAnimationFrame(tick); }
-      if (!on && raf !== null) { cancelAnimationFrame(raf); raf = null; }
+      if (on && !running()) { last = 0; raf = requestAnimationFrame(tick); }
+      if (!on && running()) { cancelAnimationFrame(raf); clearTimeout(calmTimer); raf = calmTimer = null; }
     }).observe(orbit);
 
     let id = null, x = 0, t = 0, v = 0;
     orbit.addEventListener('pointerdown', (e) => {
       if (id !== null || (e.pointerType === 'mouse' && e.button !== 0)) return;
       id = e.pointerId; x = e.clientX; t = performance.now(); v = 0; st.glide = 0;
+      if (calmTimer !== null) { clearTimeout(calmTimer); wake(); }
       orbit.setPointerCapture?.(id);
       orbit.classList.add('is-dragging');
     });
