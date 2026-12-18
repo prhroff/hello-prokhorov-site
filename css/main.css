@@ -1154,6 +1154,13 @@ html.is-loading { overflow: hidden; }
 .case__cover--dark .case__crumbs [aria-current] { color: #fff; }
 @media (hover: hover) { .case__cover--dark .case__crumbs a:hover { color: #fff; } }
 .case__cover--light .case__crumbs [aria-current] { color: var(--fg); }
+/* the award seal on the case's own cover: top right, across from the crumbs; its tooltip opens to the left */
+.case__award { position: absolute; top: clamp(8px, 1.4svh, 16px); right: var(--pad); z-index: 2; }
+.case__award .award { position: relative; top: auto; left: auto; }
+.case__award .award__tip { left: auto; right: 100%; padding-left: 10px; padding-right: 18px; translate: 4px -50%; }
+.case__award .award__tip::before { inset: 0 8px 0 0; }
+.case__award .award__tip > :first-child { margin-left: 0; }
+.case__award .award:hover .award__tip, .case__award .award:focus-within .award__tip { translate: 0 -50%; }
 /* a case without a picture gets a cover set in type: what the work covered */
 .case__type {
   display: grid; align-content: start; padding: clamp(24px, 5svh, 56px) var(--pad);
