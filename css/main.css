@@ -432,6 +432,22 @@ a.reach__mail:hover { color: var(--mute); }
 .vid.is-playing { opacity: 1; }
 /* no zoom on hover: a playing video scaled shakes, and it moves enough on its own */
 .item__link:hover .item__media:has(> .vid) img { scale: 1 !important; }
+/* an award seal over the card's top-left corner (front matter "award"), beside the case link;
+   its tooltip, "Recommended" quieter, opens on hover or focus and keeps open while the pointer
+   crosses to its link (the padding bridges the gap) */
+.item:has(> .award) { position: relative; }
+.award { position: absolute; z-index: 2; top: clamp(12px, 1.4vw, 20px); left: clamp(12px, 1.4vw, 20px); display: block; width: clamp(32px, 2.6vw, 40px); aspect-ratio: 1; border-radius: 50%; }
+.award img { display: block; width: 100%; height: 100%; }
+.award__tip { position: absolute; top: 50%; left: 100%; padding-left: 8px; translate: -4px -50%; white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity 0.25s var(--ease), translate 0.25s var(--ease), visibility 0s 0.25s; }
+.award__tip::before { content: ""; position: absolute; inset: 0 0 0 8px; z-index: -1; border-radius: 6px; background: var(--fg); }
+.award__tip { color: var(--bg); font-size: 13px; line-height: 1.2; padding-block: 6px; padding-right: 10px; }
+.award__tip > :first-child { margin-left: 10px; }
+.award__word { color: color-mix(in srgb, var(--bg) 55%, transparent); }
+.award__tip a { color: inherit; text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+.award:hover .award__tip, .award:focus-within .award__tip { opacity: 1; visibility: visible; translate: 0 -50%; transition-delay: 0s; }
+@media (hover: hover) {
+  .item:has(> .award:hover) .item__media img { scale: 1.035; }
+}
 .item__cap { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-top: 14px; }
 /* the project's name leads the caption, at the size of the statement; its tags, quieter,
    are listed down the right edge with air between them, the first on the name's line */
