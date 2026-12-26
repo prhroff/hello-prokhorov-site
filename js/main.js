@@ -912,7 +912,8 @@ $$('[data-case-link]').forEach((link) => link.addEventListener('click', (e) => {
   hiImg.fetchPriority = 'high';
   hiImg.removeAttribute('alt');
   hi.style.opacity = 0;
-  const shade = el('div', 'case-grow__shade');           // as .case__cover--dark::after (all covers are dark for now)
+  const shade = el('div', 'case-grow__shade');           // as .case__cover--dark::after; none on a cover that opens light
+  if (link.dataset.caseLink === 'light') shade.hidden = true;
   frame.append(low, hi);
   pic.append(frame, shade);
   layer.append(veil, pic);
@@ -964,6 +965,23 @@ if (caseCover && !reduceMotion) {
   // as the ink starts to lift, so the still cover never jumps back to its start in view;
   // grown: once the held frame gives way to the page (the same moment there)
   (window.pkLifting || window.pkRevealed).then(play);
+}
+
+/* A cover film that cuts between light and dark shots: the title turns with the
+   cut. data-cover-tones: [[seconds, "light" | "dark"], ...], from the film's start. */
+const toned = $('[data-cover-tones]');
+const film = toned && $('video', toned);
+if (film) {
+  const tones = JSON.parse(toned.dataset.coverTones);
+  const turn = (s) => {
+    const tone = tones.filter(([at]) => at <= s + 0.004).pop()[1];
+    toned.classList.toggle('case__cover--light', tone === 'light');
+    toned.classList.toggle('case__cover--dark', tone === 'dark');
+  };
+  if ('requestVideoFrameCallback' in film) {
+    const next = (now, frame) => { turn(frame.mediaTime); film.requestVideoFrameCallback(next); };
+    film.requestVideoFrameCallback(next);
+  } else film.addEventListener('timeupdate', () => turn(film.currentTime));
 }
 
 /* ---------- Smooth scroll ----------

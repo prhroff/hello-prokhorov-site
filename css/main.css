@@ -1138,6 +1138,8 @@ html.is-loading { overflow: hidden; }
   content: ""; position: absolute; inset: 45% 0 0; pointer-events: none;
   background: linear-gradient(to top, rgb(0 0 0 / 0.7), rgb(0 0 0 / 0.34) 45%, rgb(0 0 0 / 0));
 }
+/* a loop composed with room for the title carries its own shade */
+.case__cover--clear::after { content: none; }
 .case__cover--dark .case__over { color: #fff; }
 .case__cover--dark .case__title { text-shadow: 0 2px 48px rgb(0 0 0 / 0.28); }
 .case__cover--dark .case__meta { box-shadow: inset 0 1px rgb(255 255 255 / 0.45); }
@@ -1383,6 +1385,10 @@ ol.cs-list > li::before { content: "(" counter(cs-next, decimal-leading-zero) ")
 .cs-fig--stage .vid { object-fit: contain; padding: clamp(32px, 6vw, 112px); }
 .cs-fig--contain .vid { object-fit: contain; padding: 6%; }
 /* once it plays the poster goes */
+/* a picture or loop that must show whole, or keeps its left edge */
+.cs-fig__frame[data-fit="left"] :is(img, .vid) { object-position: 0 50%; }
+.cs-fig__frame[data-fit="all"] { background: #eeeced; }
+.cs-fig__frame[data-fit="all"] :is(img, .vid) { object-fit: contain; }
 .cs-fig__frame picture { transition: opacity 0.6s var(--ease); }
 .cs-fig__frame:has(> .vid.is-playing) picture { opacity: 0; }
 
