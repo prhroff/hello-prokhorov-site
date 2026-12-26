@@ -1101,6 +1101,7 @@ html.is-loading { overflow: hidden; }
   background: linear-gradient(to top, rgb(0 0 0 / 0.7), rgb(0 0 0 / 0.34) 45%, rgb(0 0 0 / 0));
 }
 @media (max-width: 767px) { .case-grow__pic { height: 72svh; } }
+@media (max-width: 767px) { .case-grow__pic:has(img[src*="pmc-cover"]) { height: 75vw; } }   /* .case__cover--film */
 .case__cover { height: calc(100svh - var(--bar)); overflow: hidden; background: var(--soft); }
 .case__cover picture, .case__cover img { width: 100%; height: 100%; }
 .case__cover img { object-fit: cover; }
@@ -1141,6 +1142,24 @@ html.is-loading { overflow: hidden; }
 /* a loop composed with room for the title carries its own shade */
 .case__cover--clear::after { content: none; }
 .case__cover--dark .case__over { color: #fff; }
+/* a film that turns light and dark: a shade under the crumbs too. On phones the film keeps its own
+   4:3, nothing cropped, with the title on the page under it */
+/* the frame stands a little high, so the PT® dots clear the title */
+:is(.case__cover--film, .case-grow__pic:has(img[src*="pmc-cover"])) { --pos: 50% 80%; }
+.case__cover--film img { object-position: var(--pos); }
+.case__cover--film::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 22%; z-index: 1; pointer-events: none;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0));
+}
+@media (max-width: 767px) {
+  .case__cover.case__cover--film { height: auto; background: none; }
+  .case__cover--film picture, .case__cover--film .vid { display: block; height: auto; aspect-ratio: 4 / 3; }
+  .case__cover--film::before { height: 20vw; }
+  .case__cover--film::after { content: none; }
+  .case__cover.case__cover--film .case__over { position: static; padding-top: 28px; color: var(--fg); }
+  .case__cover.case__cover--film .case__title { text-shadow: none; }
+  .case__cover.case__cover--film .case__meta { box-shadow: inset 0 1px rgb(18 18 18 / 0.25); }
+}
 .case__cover--dark .case__title { text-shadow: 0 2px 48px rgb(0 0 0 / 0.28); }
 .case__cover--dark .case__meta { box-shadow: inset 0 1px rgb(255 255 255 / 0.45); }
 .case__cover--light .case__over { color: var(--fg); }

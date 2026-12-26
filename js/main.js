@@ -927,7 +927,7 @@ $$('[data-case-link]').forEach((link) => link.addEventListener('click', (e) => {
   if (end.bottom < box.bottom - 1) veil.animate([{ opacity: 0 }, { opacity: 1 }], T);
   shade.animate([{ opacity: 0 }, { opacity: 1 }], T);
   frame.animate([{ scale: cs.scale === 'none' ? 1 : cs.scale }, { scale: 1.1 }], T);
-  [low, hiImg].forEach((n) => n.animate([{ objectPosition: cs.objectPosition }, { objectPosition: '50% 50%' }], T));
+  [low, hiImg].forEach((n) => n.animate([{ objectPosition: cs.objectPosition }, { objectPosition: getComputedStyle(pic).getPropertyValue('--pos').trim() || '50% 50%' }], T));
   const grown = pic.animate([
     { top: `${r.top - box.top}px`, left: `${r.left - box.left}px`, width: `${r.width}px`, height: `${r.height}px` },
     { top: '0px', left: '0px', width: `${end.width}px`, height: `${end.height}px` },
